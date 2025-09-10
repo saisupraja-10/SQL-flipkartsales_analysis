@@ -111,11 +111,7 @@ FROM sales s
 JOIN customers c ON s.customer_id = c.customer_id
 WHERE s.order_status LIKE'Cancelled';
 
---10.Retrieve the total quantity of products sold by category in 2023.--
-
-
-
---11.Get the count of returned orders by shipping provider in 2023.--
+--10.Get the count of returned orders by shipping provider in 2023.--
 
 SELECT sh.shipping_providers, COUNT(*) AS returned_orders
 FROM shippings sh
@@ -125,7 +121,7 @@ WHERE ( sh.delivery_status IN ('Returned') OR sh.return_date IS NOT NULL)
 GROUP BY sh.shipping_providers
 ORDER BY returned_orders DESC;
 
---12.Show the total revenue generated per month for the year 2023.--
+--11.Show the total revenue generated per month for the year 2023.--
 
 SELECT TO_CHAR(s.order_date, 'YYYY-MM') AS month,
        SUM(s.quantity * s.price_per_unit) AS total_revenue
@@ -134,7 +130,7 @@ WHERE EXTRACT(YEAR FROM s.order_date) = 2023
 GROUP BY TO_CHAR(s.order_date, 'YYYY-MM')
 ORDER BY month;
 
---13.Find the customer who have made the most purchases in a single month.--
+--12.Find the customer who have made the most purchases in a single month.--
 
 SELECT c.customer_id, c.customer_name, 
        TO_CHAR(s.order_date, 'YYYY-MM') AS month,
@@ -146,7 +142,7 @@ GROUP BY c.customer_id, c.customer_name, TO_CHAR(s.order_date, 'YYYY-MM')
 ORDER BY total_orders DESC
 LIMIT 1;
 
---14.Retrieve the number of orders made per product category in 2023 and order by total quantity sold.--
+--13.Retrieve the number of orders made per product category in 2023 and order by total quantity sold.--
 
 SELECT p.category, COUNT(DISTINCT s.order_id) AS total_orders, 
        SUM(s.quantity) AS total_quantity_sold
@@ -156,7 +152,7 @@ WHERE EXTRACT(YEAR FROM s.order_date) = 2023
 GROUP BY p.category
 ORDER BY total_quantity_sold DESC;
 
---15.List the products that have never been ordered (use LEFT JOIN between products and sales).--
+--14.List the products that have never been ordered (use LEFT JOIN between products and sales).--
 
 SELECT p.product_id, p.product_name, p.category, p.brand
 FROM products p
